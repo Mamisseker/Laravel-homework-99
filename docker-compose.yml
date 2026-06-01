@@ -1,0 +1,28 @@
+services:
+  php_apache:
+    container_name: "apachessl-php"
+    build: .
+    ports:
+      - "8091:80"
+    volumes:
+      - "./laravel:/var/www/html:Z"
+
+    networks:
+      - app_net_phpg
+  pgsqlDevelop:
+    container_name: "pgsql_developers-php"
+    image: postgres:18.3
+    ports:
+      - "5555:5432" 
+    volumes:
+      - "./pgdata:/var/lib/postgresql:z" 
+    environment:
+      POSTGRES_PASSWORD: roots
+      POSTGRES_USER: pguserss
+      POSTGRES_DB: database_test-php-develop
+    networks:
+      - app_net_phpg
+
+
+networks:
+  app_net_phpg: {}
